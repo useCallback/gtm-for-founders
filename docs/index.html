@@ -40,7 +40,7 @@ main>section{padding:56px 28px;border-bottom:1px solid var(--line)}
 main>section>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 main>section.ch{padding:56px max(28px,calc((100% - var(--col))/2))}
 main>section.ch>*{max-width:none;margin-left:0;margin-right:0}
-@media (min-width:1400px){main>section.ch>.hero,main>section.ch>.intro{margin-left:-90px;margin-right:-90px}main>section.ch>.pg{margin-left:-100px;margin-right:-100px}}
+@media (min-width:1400px){main>section.ch>.hero,main>section.ch>.intro{margin-left:-90px;margin-right:-90px}main>section.ch>.pg,main>section.ch>.grp{margin-left:-100px;margin-right:-100px}}
 h2,h3,h4{font-family:var(--sans);color:var(--ink);letter-spacing:-.01em}
 h3{font:800 26px/1.2 var(--sans);margin:2.2em auto .5em;padding-top:.2em;clear:both}
 h4{font:700 19px/1.3 var(--sans);margin:1.4em auto .3em}
@@ -70,12 +70,14 @@ h4{font:700 19px/1.3 var(--sans);margin:1.4em auto .3em}
 
 /* ---------- toc ---------- */
 .toc .tgrid{max-width:1100px!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;margin-top:24px}
-.tcard{background:#fff;border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:18px;padding:16px 18px;font:400 15.5px/1.35 var(--sans)}
-.tcard a{display:flex;gap:10px;padding:6px 0;color:var(--tx);text-decoration:none;border-bottom:1px dashed var(--line)}
+.tcard{background:#fff;border:1px solid #ECE6D9;border-radius:20px;padding:18px 20px;font:400 15.5px/1.35 var(--sans);box-shadow:0 1px 2px rgba(29,34,50,.04),0 6px 16px -10px rgba(29,34,50,.10)}
+.tcard a{display:flex;gap:10px;padding:7px 0;color:var(--tx);text-decoration:none;border-bottom:1px solid #F6F2EA}
+.tcard a:hover{color:var(--ink)}
 .tcard a:last-child{border:0}
 .tcard a b{min-width:24px;color:var(--accent)}
-.tcard .th{display:block;font:800 19px/1.2 var(--sans);color:var(--ink);border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:4px}
-.tcard .th small{display:block;font:700 12px var(--sans);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.tcard .th{display:block;font:800 19px/1.2 var(--sans);color:var(--ink);border-bottom:1px solid #F1ECE2;padding-bottom:12px;margin-bottom:4px}
+.tcard .th small{display:flex;align-items:center;gap:7px;font:700 12px var(--sans);color:color-mix(in srgb,var(--accent) 80%,#000);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.tcard .th small::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .toc h2,.cast h2,.jr h2{font:800 46px/1.05 var(--sans);letter-spacing:-.03em;margin:0 auto .2em}
 
 /* ---------- cast ---------- */
@@ -151,7 +153,7 @@ h4{font:700 19px/1.3 var(--sans);margin:1.4em auto .3em}
 @media (max-width:760px){.intro{grid-template-columns:1fr}}
 
 /* ---------- lists ---------- */
-ul,ol{margin:.6em auto;padding:0;list-style:none}
+ul,ol{margin:.6em auto;padding:0;list-style:none;display:flow-root}
 li{position:relative;padding-left:30px;margin:.45em 0}
 ul>li::before{content:'';position:absolute;left:8px;top:.68em;width:9px;height:9px;background:var(--accent);border-radius:50%}
 ol{counter-reset:li}
@@ -177,7 +179,7 @@ ul>li.check::before{width:16px;height:16px;top:.42em;left:2px;border:2px solid v
 .card ul>li::before{background:var(--c)}
 .card.pit ul>li::before{content:'✕';background:none;color:var(--coral);font:800 14px var(--sans);top:.25em;left:6px;width:auto;height:auto}
 .card.done ul>li::before,.card.done li.check::before{content:'✓';background:none;border:0;color:var(--em);font:800 17px var(--sans);top:.15em;left:4px;width:auto;height:auto}
-blockquote{--c:#0B7285;background:#fff;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);font:italic 400 22px/1.5 var(--ser)}
+blockquote{--c:#F59F00;background:#fff;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);font:italic 400 22px/1.5 var(--ser)}
 blockquote::after{content:'”';position:absolute;right:20px;top:-10px;font:800 90px/1 var(--ser);color:color-mix(in srgb,var(--c) 30%,#fff)}
 blockquote p{margin:.3em 0}
 
@@ -220,17 +222,25 @@ table.credits td{vertical-align:middle;font-size:14px}
 .tree li::before{display:none}
 
 /* ---------- 30 problems ---------- */
-.grp{display:flex;align-items:center;gap:12px;margin:34px auto 12px;font:800 22px var(--sans);color:var(--ink);clear:both}
-.grp b{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:40px;font-size:18px}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin:8px auto 18px;max-width:980px!important}
-.prob{background:#fff;border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:16px;padding:14px 16px;transition:transform .15s}
-.prob:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
-.prob .pn{font:800 13px var(--sans);color:var(--accent)}
-.prob h4{margin:2px 0 8px;font-size:18px;line-height:1.25}
-.prob dl{margin:0}
-.prob dt{font:800 11.5px var(--sans);color:var(--mute);margin-top:8px;text-transform:uppercase;letter-spacing:.08em}
-.prob dd{margin:0;font:400 15.5px/1.4 var(--sans)}
-.prob dd.fx{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--accent) 10%,#fff);display:inline-block;padding:2px 10px;border-radius:999px;margin-top:3px}
+.grp{display:flex;align-items:center;gap:12px;margin:44px 0 16px;font:800 23px/1.2 var(--sans);color:var(--ink);clear:both;letter-spacing:-.01em}
+.grp b{flex:none;width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+.grp .gc{margin-left:auto;font:600 13px var(--sans);color:var(--mute);background:var(--tint);padding:5px 12px;border-radius:999px;letter-spacing:0}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;margin:0 0 20px}
+.prob{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #ECE6D9;border-radius:20px;padding:20px 20px 0;box-shadow:0 1px 2px rgba(29,34,50,.04),0 6px 16px -10px rgba(29,34,50,.10);transition:box-shadow .2s,transform .2s,border-color .2s}
+.prob:hover{transform:translateY(-2px);border-color:#DCD4C3;box-shadow:0 1px 2px rgba(29,34,50,.05),0 16px 32px -14px rgba(29,34,50,.18)}
+.prob .pn{align-self:flex-start;font:700 12px/1 var(--sans);letter-spacing:.04em;color:color-mix(in srgb,var(--accent) 80%,#000);background:color-mix(in srgb,var(--accent) 10%,#fff);padding:6px 10px;border-radius:999px}
+.prob h4{margin:12px 0 14px;font:700 18.5px/1.3 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.prow{line-height:1.45;display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-top:1px solid #F1ECE2}
+.prow p{margin:0;font:400 15px/1.45 var(--sans);color:var(--tx)}
+.prob .k{font:600 11.5px/1.9 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.pfix{margin:auto -20px 0;display:flex;gap:12px;align-items:flex-start;padding:13px 20px 15px;background:#FAF8F3;border-top:1px solid #F1ECE2;border-radius:0 0 20px 20px}
+.pfix .arr{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 14px/1 var(--sans);margin-top:1px}
+.pfix .k{display:block;line-height:1.2;margin-bottom:2px}
+.pfix>div{font:600 15px/1.45 var(--sans);color:var(--ink)}
+.pfix .fv{display:block}
+.pfix a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 50%,#fff);text-underline-offset:3px;text-decoration-thickness:2px}
+.pfix a:hover{text-decoration-color:var(--accent)}
+.prob .prow:first-of-type{margin-top:auto}
 
 /* ---------- glossary tooltips ---------- */
 abbr[data-tip]{text-decoration:none;border-bottom:2px dotted currentColor;cursor:help;position:relative}
@@ -270,12 +280,17 @@ abbr[data-tip]:hover::after,abbr[data-tip]:focus::after{content:attr(data-tip);p
  a{text-decoration:none}
  .card,blockquote,.prob,.tpl,.take,.hero,.cc,.stop,.plain,.learn,.bubble-row{break-inside:avoid}
  .hero{break-after:avoid}.intro{display:block!important;break-inside:auto}.intro>*{margin-bottom:4mm}
- .cc .f{height:55mm}.cc{padding:5mm;margin:4mm 0}
+ .ccs{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.cc{grid-template-columns:1fr!important;padding:4mm;margin:0;gap:3mm;align-content:start}.cc .f{height:62mm}.cc h3{font-size:16pt}.cc p{font-size:9.5pt}
+ .part-art{height:92mm!important}.part h2{font-size:30pt}.pc{padding:5px 10px;font-size:10pt}.pblurb{margin:2mm 0}
  h3{break-after:avoid}
  .cast .mt{break-before:page}
- .tw{overflow:visible!important}table{font-size:8.6pt;table-layout:auto;width:100%!important}th,td{padding:5px 7px;word-break:break-word}
+ .tw{overflow:visible!important}table{font-size:8.6pt;table-layout:auto;width:100%!important}th,td{padding:5px 7px;word-break:normal;overflow-wrap:normal;hyphens:manual}
  *{filter:none!important;box-shadow:none!important;text-shadow:none!important}
  abbr[data-tip]::after{display:none}
+ .dg,figure,.pg>.prob,.road,.tcard{break-inside:avoid}
+ .tw{break-inside:avoid;margin:3mm 0}thead{display:table-header-group}tr,th,td{break-inside:avoid;page-break-inside:avoid}
+ h2,h3,h4,.grp{break-after:avoid}
+ p{orphans:3;widows:3}
 }
 
 @media (max-width:760px){
@@ -313,6 +328,9 @@ abbr[data-tip]:hover::after,abbr[data-tip]:focus::after{content:attr(data-tip);p
 @media print{.mdbar,.formats{display:none!important}}
 
 .cover .note{font:italic 400 17px/1.5 var(--ser);color:var(--mute);max-width:34em;border-left:3px solid var(--sun);padding-left:12px;margin-top:14px}
+td:empty{height:2.4em;background:repeating-linear-gradient(0deg,transparent 0 calc(2.4em - 1px),#E9E3D6 calc(2.4em - 1px) 2.4em)}
+
+.tw{clear:both}
 </style></head>
 <body><div class="progress" id="progress"></div>
 <button class="menu" id="menu" aria-label="Open chapter menu">☰ Chapters</button>
@@ -334,10 +352,10 @@ abbr[data-tip]:hover::after,abbr[data-tip]:focus::after{content:attr(data-tip);p
 <div class="skillbox"><b>Install as a skill</b> (Claude Code, Cursor, Codex… via the open skills CLI):<pre><code>npx skills add useCallback/gtm-for-founders</code></pre>
 or copy <code>skills/gtm-for-technical-founders</code> from <a href="https://github.com/useCallback/gtm-for-founders">github.com/useCallback/gtm-for-founders</a> into <code>~/.claude/skills/</code>.</div></div></section><section class="cast" id="cast"><h2>Meet the cast</h2>
 <p class="lead">Three characters walk through this book with you. They stand for the three people every go-to-market effort depends on.</p>
-<div class="cc" style="--k:#3B5BFF"><div class="f"><img src="assets/peeps/peep-standing-18.svg" alt="Sam"></div>
+<div class="ccs"><div class="cc" style="--k:#3B5BFF"><div class="f"><img src="assets/peeps/peep-standing-18.svg" alt="Sam"></div>
 <div><h3>Sam</h3><div class="role">The technical founder (that’s you)</div><p>Sam can build almost anything in a weekend and cannot yet explain to a stranger why anyone should care. Sam makes every decision, runs every experiment and feels every rejection in these pages. Sam asks the questions you’re too shy to ask.</p><div class="faces"><span class="av" style="--k:#3B5BFF"><img src="assets/peeps/peep-33.svg" alt="Sam"></span><span class="av" style="--k:#3B5BFF"><img src="assets/peeps/peep-47.svg" alt="Sam"></span><span class="av" style="--k:#3B5BFF"><img src="assets/peeps/peep-54.svg" alt="Sam"></span></div></div></div><div class="cc" style="--k:#F59F00"><div class="f"><img src="assets/peeps/peep-standing-16.svg" alt="Pixel"></div>
-<div><h3>Pixel</h3><div class="role">The AI CMO sidekick</div><p>Pixel does the heavy lifting where AI is reliable: research, drafts, tracking and reminders. Pixel never posts or sends anything without Sam’s approval. Part 7 shows how to build one. Look for Pixel’s tips in the blue boxes.</p><div class="faces"><span class="av" style="--k:#F59F00"><img src="assets/peeps/peep-60.svg" alt="Pixel"></span><span class="av" style="--k:#F59F00"><img src="assets/peeps/peep-89.svg" alt="Pixel"></span><span class="av" style="--k:#F59F00"><img src="assets/peeps/peep-93.svg" alt="Pixel"></span></div></div></div><div class="cc" style="--k:#0B7285"><div class="f"><img src="assets/peeps/peep-standing-5.svg" alt="Nadia"></div>
-<div><h3>Nadia</h3><div class="role">The buyer</div><p>Nadia runs a private clinic and gets a dozen pitches a week. She trusts proof, people and referrals over claims. If a page, an email or a pitch wouldn’t convince Nadia, rewrite it. Nadia’s quotes show the customer’s point of view.</p><div class="faces"><span class="av" style="--k:#0B7285"><img src="assets/peeps/peep-38.svg" alt="Nadia"></span><span class="av" style="--k:#0B7285"><img src="assets/peeps/peep-30.svg" alt="Nadia"></span><span class="av" style="--k:#0B7285"><img src="assets/peeps/peep-63.svg" alt="Nadia"></span></div></div></div>
+<div><h3>Pixel</h3><div class="role">The AI CMO sidekick</div><p>Pixel does the heavy lifting where AI is reliable: research, drafts, tracking and reminders. Pixel never posts or sends anything without Sam’s approval. Part 7 shows how to build one. Look for Pixel’s tips in the blue boxes and the key-idea quotes.</p><div class="faces"><span class="av" style="--k:#F59F00"><img src="assets/peeps/peep-60.svg" alt="Pixel"></span><span class="av" style="--k:#F59F00"><img src="assets/peeps/peep-89.svg" alt="Pixel"></span><span class="av" style="--k:#F59F00"><img src="assets/peeps/peep-93.svg" alt="Pixel"></span></div></div></div><div class="cc" style="--k:#0B7285"><div class="f"><img src="assets/peeps/peep-standing-5.svg" alt="Nadia"></div>
+<div><h3>Nadia</h3><div class="role">The buyer</div><p>Nadia runs a private clinic and gets a dozen pitches a week. She trusts proof, people and referrals over claims. If a page, an email or a pitch wouldn’t convince Nadia, rewrite it. Nadia’s questions show the customer’s point of view.</p><div class="faces"><span class="av" style="--k:#0B7285"><img src="assets/peeps/peep-38.svg" alt="Nadia"></span><span class="av" style="--k:#0B7285"><img src="assets/peeps/peep-30.svg" alt="Nadia"></span><span class="av" style="--k:#0B7285"><img src="assets/peeps/peep-63.svg" alt="Nadia"></span></div></div></div></div>
 <h2 class="mt">How each chapter works</h2><p class="lead">Every chapter uses the same building blocks, so you always know where you are.</p><div class="legend">
  <div class="lg"><span class="sw plain-sw">💡</span><div><b>In plain English</b><br>The idea, without jargon.</div></div>
  <div class="lg"><span class="sw why-sw">●</span><div><b>Why it matters</b><br>Pixel explains the principle.</div></div>
@@ -459,7 +477,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 </tr>
 <tr>
 <td><strong>Tool worship</strong></td>
-<td>A $500/month stack with zero customers</td>
+<td>A $500/​month stack with zero customers</td>
 <td>Spreadsheet + inbox + calendar until you outgrow them</td>
 </tr>
 <tr>
@@ -488,7 +506,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <div class="bubble-row"><span class="av big" style="--k:#3B5BFF"><img alt="Sam" src="assets/peeps/peep-47.svg"/></span><div class="bubble"><b>Sam</b>I think I have about twelve of these problems at once…</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>This chapter is a diagnosis page, like a symptom checker at the doctor's. Read the 30 problem cards, circle the ones that sound like you, and jump to the chapter listed under <b>Fix</b>. Nobody has all 30 — most founders have three to five that matter right now.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>The 30 most common GTM problems, grouped by theme</li><li>The symptom and the hidden root cause of each</li><li>Exactly which chapter fixes which problem</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch02-the-30-problems-technical-founders-have-with-gtm.md">📋 Copy chapter as Markdown</button><a href="md/ch02-the-30-problems-technical-founders-have-with-gtm.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><p>This chapter is both a diagnostic and the <strong>requirements document for any AI <abbr data-tip="Chief Marketing Officer — here meaning the marketing function, which you can run yourself." tabindex="0">CMO</abbr></strong>. Each problem has a <em>symptom</em>, a <em>root cause</em>, and a <em>fix</em> (with a pointer to the chapter that solves it). If you build an AI CMO, each row is a feature candidate.</p><div class="grp"><b>A</b>Strategy problems</div><div class="pg"><div class="prob"><div class="pn">P1</div><h4>“I don’t know who my customer is.”</h4><dl><dt>Symptom</dt><dd>“Anyone could use this.”</dd><dt>Root cause</dt><dd>avoiding the discomfort of excluding people.</dd><dt>Fix</dt><dd class="fx">Ch. 5 (<abbr data-tip="Ideal customer profile." tabindex="0">ICP</abbr> and beachhead).</dd></dl></div><div class="prob"><div class="pn">P2</div><h4>“I have a product but no clear problem.”</h4><dl><dt>Symptom</dt><dd>users shrug; “nice” but no urgency.</dd><dt>Root cause</dt><dd>solution-first thinking.</dd><dt>Fix</dt><dd class="fx">Ch. 6 (discovery), Ch. 7 (positioning).</dd></dl></div><div class="prob"><div class="pn">P3</div><h4>“My positioning sounds like everyone else’s.”</h4><dl><dt>Symptom</dt><dd>prospects ask “how are you different from X?”</dd><dt>Root cause</dt><dd>describing features, not the alternative being replaced.</dd><dt>Fix</dt><dd class="fx">Ch. 7.</dd></dl></div><div class="prob"><div class="pn">P4</div><h4>“I don’t know if the market is big enough or reachable.”</h4><dl><dt>Symptom</dt><dd>debates about <abbr data-tip="Total/serviceable/obtainable market sizes." tabindex="0">TAM</abbr> instead of tests.</dd><dt>Root cause</dt><dd>top-down thinking.</dd><dt>Fix</dt><dd class="fx">Ch. 5 (reachability test: can you list 200 ideal prospects by name?).</dd></dl></div><div class="prob"><div class="pn">P5</div><h4>“I can’t choose a channel.”</h4><dl><dt>Symptom</dt><dd>constant channel-hopping.</dd><dt>Root cause</dt><dd>no framework.</dd><dt>Fix</dt><dd class="fx">Ch. 9 (motion selection), Ch. 20 (channel scoring).</dd></dl></div><div class="prob"><div class="pn">P6</div><h4>“I don’t know how to price.”</h4><dl><dt>Symptom</dt><dd>guesses, discounting under pressure.</dd><dt>Root cause</dt><dd>cost-plus thinking, fear.</dd><dt>Fix</dt><dd class="fx">Ch. 8.</dd></dl></div><div class="prob"><div class="pn">P7</div><h4>“My GTM doesn’t fit my market’s reality.”</h4><dl><dt>Symptom</dt><dd>copying US <abbr data-tip="Software as a service — software sold as a subscription and used online." tabindex="0">SaaS</abbr> tactics (credit cards, self-serve, cold email) in a market that runs on WhatsApp, cash on delivery, and trust.</dd><dt>Root cause</dt><dd>playbooks written elsewhere.</dd><dt>Fix</dt><dd class="fx">Ch. 26, Ch. 31.</dd></dl></div></div><div class="grp"><b>B</b>Audience and demand problems</div><div class="pg"><div class="prob"><div class="pn">P8</div><h4>“I have no audience.”</h4><dl><dt>Symptom</dt><dd>posts get 3 likes; nobody to launch to.</dd><dt>Root cause</dt><dd>no distribution asset; irregular posting; unclear topic.</dd><dt>Fix</dt><dd class="fx">Ch. 10.</dd></dl></div><div class="prob"><div class="pn">P9</div><h4>“I don’t know what to post.”</h4><dl><dt>Symptom</dt><dd>blank page paralysis.</dd><dt>Root cause</dt><dd>no content system.</dd><dt>Fix</dt><dd class="fx">Ch. 10 (pillars, idea mining, 1-to-10 repurposing).</dd></dl></div><div class="prob"><div class="pn">P10</div><h4>“Content takes too long and doesn’t convert.”</h4><dl><dt>Symptom</dt><dd>weeks on a post, no leads.</dd><dt>Root cause</dt><dd>content not tied to a buying problem.</dd><dt>Fix</dt><dd class="fx">Ch. 11 (bottom-of-funnel first).</dd></dl></div><div class="prob"><div class="pn">P11</div><h4>“I’m invisible on Google and AI answers.”</h4><dl><dt>Symptom</dt><dd>not mentioned when people ask for tools in your category.</dd><dt>Root cause</dt><dd>no citation-worthy pages, no third-party mentions.</dd><dt>Fix</dt><dd class="fx">Ch. 11 (<abbr data-tip="Search engine optimisation — helping your pages appear in Google and other search engines." tabindex="0">SEO</abbr> + GEO).</dd></dl></div><div class="prob"><div class="pn">P12</div><h4>“Cold outreach doesn’t work.”</h4><dl><dt>Symptom</dt><dd>sub-1% replies, emails in spam.</dd><dt>Root cause</dt><dd>deliverability, weak targeting, generic copy.</dd><dt>Fix</dt><dd class="fx">Ch. 12.</dd></dl></div><div class="prob"><div class="pn">P13</div><h4>“Ads burn money.”</h4><dl><dt>Symptom</dt><dd>spend with no sales.</dd><dt>Root cause</dt><dd>untested offer/landing page, no unit economics.</dd><dt>Fix</dt><dd class="fx">Ch. 13, Ch. 18.</dd></dl></div><div class="prob"><div class="pn">P14</div><h4>“I don’t know where my customers hang out.”</h4><dl><dt>Symptom</dt><dd>guessing.</dd><dt>Root cause</dt><dd>no research.</dd><dt>Fix</dt><dd class="fx">Ch. 6 (channel discovery interviews), Ch. 14.</dd></dl></div><div class="prob"><div class="pn">P15</div><h4>“My launch fizzled.”</h4><dl><dt>Symptom</dt><dd>a day of traffic, no retention.</dd><dt>Root cause</dt><dd>launching to nobody; no activation path.</dd><dt>Fix</dt><dd class="fx">Ch. 15.</dd></dl></div><div class="prob"><div class="pn">P16</div><h4>“I have no network or mentors.”</h4><dl><dt>Symptom</dt><dd>nobody to intro me.</dd><dt>Root cause</dt><dd>no relationship-building habit.</dd><dt>Fix</dt><dd class="fx">Ch. 14 (communities, partners), Ch. 16 (events), Ch. 24 (advisors).</dd></dl></div></div><div class="grp"><b>C</b>Sales and conversion problems</div><div class="pg"><div class="prob"><div class="pn">P17</div><h4>“I hate selling.”</h4><dl><dt>Symptom</dt><dd>avoiding calls.</dd><dt>Root cause</dt><dd>pitching rather than diagnosing.</dd><dt>Fix</dt><dd class="fx">Ch. 17 (consultative discovery, call scripts).</dd></dl></div><div class="prob"><div class="pn">P18</div><h4>“Prospects ghost me.”</h4><dl><dt>Symptom</dt><dd>great call, then silence.</dd><dt>Root cause</dt><dd>no mutual plan, no urgency, no champion.</dd><dt>Fix</dt><dd class="fx">Ch. 17.</dd></dl></div><div class="prob"><div class="pn">P19</div><h4>“Traffic doesn’t convert.”</h4><dl><dt>Symptom</dt><dd>visits, no signups or calls.</dd><dt>Root cause</dt><dd>unclear message, weak proof, high friction.</dd><dt>Fix</dt><dd class="fx">Ch. 18.</dd></dl></div><div class="prob"><div class="pn">P20</div><h4>“Users sign up but never activate.”</h4><dl><dt>Symptom</dt><dd>signups, no usage.</dd><dt>Root cause</dt><dd>no guided first win.</dd><dt>Fix</dt><dd class="fx">Ch. 19.</dd></dl></div><div class="prob"><div class="pn">P21</div><h4>“Customers churn quietly.”</h4><dl><dt>Symptom</dt><dd>logos vanish at renewal.</dd><dt>Root cause</dt><dd>no onboarding, no value reviews.</dd><dt>Fix</dt><dd class="fx">Ch. 19.</dd></dl></div><div class="prob"><div class="pn">P22</div><h4>“I give away too much for free.”</h4><dl><dt>Symptom</dt><dd>long pilots, no payment.</dd><dt>Root cause</dt><dd>unscoped pilots.</dd><dt>Fix</dt><dd class="fx">Ch. 17 (paid pilots).</dd></dl></div></div><div class="grp"><b>D</b>Operating problems</div><div class="pg"><div class="prob"><div class="pn">P23</div><h4>“I can’t tell what’s working.”</h4><dl><dt>Symptom</dt><dd>no data, or too much.</dd><dt>Root cause</dt><dd>no metric tree.</dd><dt>Fix</dt><dd class="fx">Ch. 20.</dd></dl></div><div class="prob"><div class="pn">P24</div><h4>“I run no experiments — just activities.”</h4><dl><dt>Symptom</dt><dd>lots of doing, little learning.</dd><dt>Root cause</dt><dd>no hypotheses.</dd><dt>Fix</dt><dd class="fx">Ch. 21.</dd></dl></div><div class="prob"><div class="pn">P25</div><h4>“Marketing is inconsistent.”</h4><dl><dt>Symptom</dt><dd>bursts, then silence for weeks.</dd><dt>Root cause</dt><dd>no cadence or time block.</dd><dt>Fix</dt><dd class="fx">Ch. 22.</dd></dl></div><div class="prob"><div class="pn">P26</div><h4>“I’m overwhelmed by tools and advice.”</h4><dl><dt>Symptom</dt><dd>dozens of tabs of conflicting tactics.</dd><dt>Root cause</dt><dd>no filtering principle.</dd><dt>Fix</dt><dd class="fx">Ch. 4 (one system), Ch. 23.</dd></dl></div><div class="prob"><div class="pn">P27</div><h4>“I don’t know when or whom to hire.”</h4><dl><dt>Symptom</dt><dd>premature agency or SDR hire.</dd><dt>Root cause</dt><dd>no repeatable process to hand off.</dd><dt>Fix</dt><dd class="fx">Ch. 24.</dd></dl></div><div class="prob"><div class="pn">P28</div><h4>“I can’t afford marketing.”</h4><dl><dt>Symptom</dt><dd>zero budget.</dd><dt>Root cause</dt><dd>assuming marketing = ads.</dd><dt>Fix</dt><dd class="fx">Chs. 10, 12, 14 are nearly free.</dd></dl></div></div><div class="grp"><b>E</b>Psychological problems</div><div class="pg"><div class="prob"><div class="pn">P29</div><h4>“I fear public exposure and rejection.”</h4><dl><dt>Symptom</dt><dd>not posting, not asking.</dd><dt>Root cause</dt><dd>identity risk.</dd><dt>Fix</dt><dd class="fx">Ch. 10 (start private-to-public ladder), Ch. 22 (rejection quotas).</dd></dl></div><div class="prob"><div class="pn">P30</div><h4>“I don’t trust my own marketing judgment.”</h4><dl><dt>Symptom</dt><dd>constantly seeking validation.</dd><dt>Root cause</dt><dd>no feedback loop and no mentor.</dd><dt>Fix</dt><dd class="fx">this book’s templates plus data from experiments; Ch. 23 (AI as sparring partner).</dd></dl></div></div><blockquote><span class="av" style="--k:#0B7285"><img alt="Nadia" src="assets/peeps/peep-38.svg"/></span><div class="av"><svg viewbox="22 12 76 76" xmlns="http://www.w3.org/2000/svg"><rect fill="#0E1730" height="44" rx="4" width="11" x="44" y="134"></rect><rect fill="#0E1730" height="44" rx="4" width="11" x="65" y="134"></rect><ellipse cx="49" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><ellipse cx="71" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><rect fill="#F59F00" height="54" rx="12" width="44" x="38" y="82"></rect><circle cx="60" cy="106" fill="#5EEAD4" r="7"></circle><path d="M38 92 L28 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="28" cy="126" fill="#0E1730" r="6"></circle><path d="M82 92 L92 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="92" cy="126" fill="#0E1730" r="6"></circle><rect fill="#F59F00" height="16" rx="3" width="6" x="26" y="48"></rect><rect fill="#F59F00" height="16" rx="3" width="6" x="88" y="48"></rect><rect fill="#FFB020" height="46" rx="13" width="56" x="32" y="34"></rect><rect fill="#0E1730" height="34" rx="9" width="44" x="38" y="40"></rect><circle cx="51" cy="54" fill="#5EEAD4" r="4.5"></circle><circle cx="69" cy="54" fill="#5EEAD4" r="4.5"></circle><path d="M52 63Q60 69 68 63" fill="none" stroke="#5EEAD4" stroke-linecap="round" stroke-width="2.4"></path><path d="M60 34V20" stroke="#0E1730" stroke-linecap="round" stroke-width="3"></path><circle cx="60" cy="17" fill="#E5484D" r="5"></circle></svg></div>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch02-the-30-problems-technical-founders-have-with-gtm.md">📋 Copy chapter as Markdown</button><a href="md/ch02-the-30-problems-technical-founders-have-with-gtm.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><p>This chapter is both a diagnostic and the <strong>requirements document for any AI <abbr data-tip="Chief Marketing Officer — here meaning the marketing function, which you can run yourself." tabindex="0">CMO</abbr></strong>. Each problem has a <em>symptom</em>, a <em>root cause</em>, and a <em>fix</em> (with a pointer to the chapter that solves it). If you build an AI CMO, each row is a feature candidate.</p><div class="grp"><b>A</b>Strategy problems<span class="gc">7 problems</span></div><div class="pg"><article class="prob"><span class="pn">P1</span><h4>“I don’t know who my customer is.”</h4><div class="prow"><span class="k">Symptom</span><p>“Anyone could use this.”</p></div><div class="prow"><span class="k">Root cause</span><p>avoiding the discomfort of excluding people.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch5">Ch. 5</a> (<abbr data-tip="Ideal customer profile." tabindex="0">ICP</abbr> and beachhead).</span></div></div></article><article class="prob"><span class="pn">P2</span><h4>“I have a product but no clear problem.”</h4><div class="prow"><span class="k">Symptom</span><p>users shrug; “nice” but no urgency.</p></div><div class="prow"><span class="k">Root cause</span><p>solution-first thinking.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch6">Ch. 6</a> (discovery), <a href="#ch7">Ch. 7</a> (positioning).</span></div></div></article><article class="prob"><span class="pn">P3</span><h4>“My positioning sounds like everyone else’s.”</h4><div class="prow"><span class="k">Symptom</span><p>prospects ask “how are you different from X?”</p></div><div class="prow"><span class="k">Root cause</span><p>describing features, not the alternative being replaced.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch7">Ch. 7</a>.</span></div></div></article><article class="prob"><span class="pn">P4</span><h4>“I don’t know if the market is big enough or reachable.”</h4><div class="prow"><span class="k">Symptom</span><p>debates about <abbr data-tip="Total/serviceable/obtainable market sizes." tabindex="0">TAM</abbr> instead of tests.</p></div><div class="prow"><span class="k">Root cause</span><p>top-down thinking.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch5">Ch. 5</a> (reachability test: can you list 200 ideal prospects by name?).</span></div></div></article><article class="prob"><span class="pn">P5</span><h4>“I can’t choose a channel.”</h4><div class="prow"><span class="k">Symptom</span><p>constant channel-hopping.</p></div><div class="prow"><span class="k">Root cause</span><p>no framework.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch9">Ch. 9</a> (motion selection), <a href="#ch20">Ch. 20</a> (channel scoring).</span></div></div></article><article class="prob"><span class="pn">P6</span><h4>“I don’t know how to price.”</h4><div class="prow"><span class="k">Symptom</span><p>guesses, discounting under pressure.</p></div><div class="prow"><span class="k">Root cause</span><p>cost-plus thinking, fear.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch8">Ch. 8</a>.</span></div></div></article><article class="prob"><span class="pn">P7</span><h4>“My GTM doesn’t fit my market’s reality.”</h4><div class="prow"><span class="k">Symptom</span><p>copying US <abbr data-tip="Software as a service — software sold as a subscription and used online." tabindex="0">SaaS</abbr> tactics (credit cards, self-serve, cold email) in a market that runs on WhatsApp, cash on delivery, and trust.</p></div><div class="prow"><span class="k">Root cause</span><p>playbooks written elsewhere.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch26">Ch. 26</a>, <a href="#ch31">Ch. 31</a>.</span></div></div></article></div><div class="grp"><b>B</b>Audience and demand problems<span class="gc">9 problems</span></div><div class="pg"><article class="prob"><span class="pn">P8</span><h4>“I have no audience.”</h4><div class="prow"><span class="k">Symptom</span><p>posts get 3 likes; nobody to launch to.</p></div><div class="prow"><span class="k">Root cause</span><p>no distribution asset; irregular posting; unclear topic.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch10">Ch. 10</a>.</span></div></div></article><article class="prob"><span class="pn">P9</span><h4>“I don’t know what to post.”</h4><div class="prow"><span class="k">Symptom</span><p>blank page paralysis.</p></div><div class="prow"><span class="k">Root cause</span><p>no content system.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch10">Ch. 10</a> (pillars, idea mining, 1-to-10 repurposing).</span></div></div></article><article class="prob"><span class="pn">P10</span><h4>“Content takes too long and doesn’t convert.”</h4><div class="prow"><span class="k">Symptom</span><p>weeks on a post, no leads.</p></div><div class="prow"><span class="k">Root cause</span><p>content not tied to a buying problem.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch11">Ch. 11</a> (bottom-of-funnel first).</span></div></div></article><article class="prob"><span class="pn">P11</span><h4>“I’m invisible on Google and AI answers.”</h4><div class="prow"><span class="k">Symptom</span><p>not mentioned when people ask for tools in your category.</p></div><div class="prow"><span class="k">Root cause</span><p>no citation-worthy pages, no third-party mentions.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch11">Ch. 11</a> (<abbr data-tip="Search engine optimisation — helping your pages appear in Google and other search engines." tabindex="0">SEO</abbr> + GEO).</span></div></div></article><article class="prob"><span class="pn">P12</span><h4>“Cold outreach doesn’t work.”</h4><div class="prow"><span class="k">Symptom</span><p>sub-1% replies, emails in spam.</p></div><div class="prow"><span class="k">Root cause</span><p>deliverability, weak targeting, generic copy.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch12">Ch. 12</a>.</span></div></div></article><article class="prob"><span class="pn">P13</span><h4>“Ads burn money.”</h4><div class="prow"><span class="k">Symptom</span><p>spend with no sales.</p></div><div class="prow"><span class="k">Root cause</span><p>untested offer/landing page, no unit economics.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch13">Ch. 13</a>, <a href="#ch18">Ch. 18</a>.</span></div></div></article><article class="prob"><span class="pn">P14</span><h4>“I don’t know where my customers hang out.”</h4><div class="prow"><span class="k">Symptom</span><p>guessing.</p></div><div class="prow"><span class="k">Root cause</span><p>no research.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch6">Ch. 6</a> (channel discovery interviews), <a href="#ch14">Ch. 14</a>.</span></div></div></article><article class="prob"><span class="pn">P15</span><h4>“My launch fizzled.”</h4><div class="prow"><span class="k">Symptom</span><p>a day of traffic, no retention.</p></div><div class="prow"><span class="k">Root cause</span><p>launching to nobody; no activation path.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch15">Ch. 15</a>.</span></div></div></article><article class="prob"><span class="pn">P16</span><h4>“I have no network or mentors.”</h4><div class="prow"><span class="k">Symptom</span><p>nobody to intro me.</p></div><div class="prow"><span class="k">Root cause</span><p>no relationship-building habit.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch14">Ch. 14</a> (communities, partners), <a href="#ch16">Ch. 16</a> (events), <a href="#ch24">Ch. 24</a> (advisors).</span></div></div></article></div><div class="grp"><b>C</b>Sales and conversion problems<span class="gc">6 problems</span></div><div class="pg"><article class="prob"><span class="pn">P17</span><h4>“I hate selling.”</h4><div class="prow"><span class="k">Symptom</span><p>avoiding calls.</p></div><div class="prow"><span class="k">Root cause</span><p>pitching rather than diagnosing.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch17">Ch. 17</a> (consultative discovery, call scripts).</span></div></div></article><article class="prob"><span class="pn">P18</span><h4>“Prospects ghost me.”</h4><div class="prow"><span class="k">Symptom</span><p>great call, then silence.</p></div><div class="prow"><span class="k">Root cause</span><p>no mutual plan, no urgency, no champion.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch17">Ch. 17</a>.</span></div></div></article><article class="prob"><span class="pn">P19</span><h4>“Traffic doesn’t convert.”</h4><div class="prow"><span class="k">Symptom</span><p>visits, no signups or calls.</p></div><div class="prow"><span class="k">Root cause</span><p>unclear message, weak proof, high friction.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch18">Ch. 18</a>.</span></div></div></article><article class="prob"><span class="pn">P20</span><h4>“Users sign up but never activate.”</h4><div class="prow"><span class="k">Symptom</span><p>signups, no usage.</p></div><div class="prow"><span class="k">Root cause</span><p>no guided first win.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch19">Ch. 19</a>.</span></div></div></article><article class="prob"><span class="pn">P21</span><h4>“Customers churn quietly.”</h4><div class="prow"><span class="k">Symptom</span><p>logos vanish at renewal.</p></div><div class="prow"><span class="k">Root cause</span><p>no onboarding, no value reviews.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch19">Ch. 19</a>.</span></div></div></article><article class="prob"><span class="pn">P22</span><h4>“I give away too much for free.”</h4><div class="prow"><span class="k">Symptom</span><p>long pilots, no payment.</p></div><div class="prow"><span class="k">Root cause</span><p>unscoped pilots.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch17">Ch. 17</a> (paid pilots).</span></div></div></article></div><div class="grp"><b>D</b>Operating problems<span class="gc">6 problems</span></div><div class="pg"><article class="prob"><span class="pn">P23</span><h4>“I can’t tell what’s working.”</h4><div class="prow"><span class="k">Symptom</span><p>no data, or too much.</p></div><div class="prow"><span class="k">Root cause</span><p>no metric tree.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch20">Ch. 20</a>.</span></div></div></article><article class="prob"><span class="pn">P24</span><h4>“I run no experiments — just activities.”</h4><div class="prow"><span class="k">Symptom</span><p>lots of doing, little learning.</p></div><div class="prow"><span class="k">Root cause</span><p>no hypotheses.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch21">Ch. 21</a>.</span></div></div></article><article class="prob"><span class="pn">P25</span><h4>“Marketing is inconsistent.”</h4><div class="prow"><span class="k">Symptom</span><p>bursts, then silence for weeks.</p></div><div class="prow"><span class="k">Root cause</span><p>no cadence or time block.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch22">Ch. 22</a>.</span></div></div></article><article class="prob"><span class="pn">P26</span><h4>“I’m overwhelmed by tools and advice.”</h4><div class="prow"><span class="k">Symptom</span><p>dozens of tabs of conflicting tactics.</p></div><div class="prow"><span class="k">Root cause</span><p>no filtering principle.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch4">Ch. 4</a> (one system), <a href="#ch23">Ch. 23</a>.</span></div></div></article><article class="prob"><span class="pn">P27</span><h4>“I don’t know when or whom to hire.”</h4><div class="prow"><span class="k">Symptom</span><p>premature agency or SDR hire.</p></div><div class="prow"><span class="k">Root cause</span><p>no repeatable process to hand off.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch24">Ch. 24</a>.</span></div></div></article><article class="prob"><span class="pn">P28</span><h4>“I can’t afford marketing.”</h4><div class="prow"><span class="k">Symptom</span><p>zero budget.</p></div><div class="prow"><span class="k">Root cause</span><p>assuming marketing = ads.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv">Chs. 10, 12, 14 are nearly free.</span></div></div></article></div><div class="grp"><b>E</b>Psychological problems<span class="gc">2 problems</span></div><div class="pg"><article class="prob"><span class="pn">P29</span><h4>“I fear public exposure and rejection.”</h4><div class="prow"><span class="k">Symptom</span><p>not posting, not asking.</p></div><div class="prow"><span class="k">Root cause</span><p>identity risk.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv"><a href="#ch10">Ch. 10</a> (start private-to-public ladder), <a href="#ch22">Ch. 22</a> (rejection quotas).</span></div></div></article><article class="prob"><span class="pn">P30</span><h4>“I don’t trust my own marketing judgment.”</h4><div class="prow"><span class="k">Symptom</span><p>constantly seeking validation.</p></div><div class="prow"><span class="k">Root cause</span><p>no feedback loop and no mentor.</p></div><div class="pfix"><span aria-hidden="true" class="arr">→</span><div><span class="k">Fix</span><span class="fv">this book’s templates plus data from experiments; <a href="#ch23">Ch. 23</a> (AI as sparring partner).</span></div></div></article></div><blockquote><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span>
 <p><strong>For an AI CMO product:</strong> the best product doesn’t “generate content.” It diagnoses which of these 30 problems the founder has <em>right now</em>, prescribes the next smallest experiment, and holds them accountable. See Chapter 32.</p>
 </blockquote><aside class="take"><img alt="Sam" class="take-peep" src="assets/peeps/peep-standing-18.svg"/>
 <div><div class="lbl"><span class="ico">✅</span> Key takeaways</div><ul><li>Name your top three problems before reading further.</li><li>Most problems trace back to a fuzzy customer or a fuzzy promise.</li><li>Fix root causes, not symptoms.</li></ul></div></aside></section><section class="ch" data-md="ch03-what-a-cmo-gtm-lead-actually-does.md" data-title="What a CMO / GTM lead actually does" id="ch3" style="--accent:#3B5BFF">
@@ -553,7 +571,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 </tr>
 <tr>
 <td>7</td>
-<td><strong>Content &amp; <abbr data-tip="Search engine optimisation — helping your pages appear in Google and other search engines." tabindex="0">SEO</abbr>/GEO</strong></td>
+<td><strong>Content &amp; <abbr data-tip="Search engine optimisation — helping your pages appear in Google and other search engines." tabindex="0">SEO</abbr>/​GEO</strong></td>
 <td>How do we earn attention and trust at scale?</td>
 <td>Content engine, pillar pages</td>
 </tr>
@@ -567,7 +585,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <td>9</td>
 <td><strong>Lifecycle &amp; retention</strong></td>
 <td>How do customers succeed and stay?</td>
-<td>Onboarding flows, emails/WhatsApp, health scores</td>
+<td>Onboarding flows, emails/​WhatsApp, health scores</td>
 </tr>
 <tr>
 <td>10</td>
@@ -588,7 +606,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <td>Budget, hiring plan, agency briefs</td>
 </tr>
 </tbody>
-</table></div><h3 class="has-spot">3.2 The CMO’s real job in one sentence</h3><figure class="spot r"><img alt="Vintage hand, pointing gesture illustration" class="spot-img" loading="lazy" src="assets/img/point.jpg"/></figure><blockquote><span class="av" style="--k:#0B7285"><img alt="Nadia" src="assets/peeps/peep-38.svg"/></span><div class="av"><svg viewbox="22 12 76 76" xmlns="http://www.w3.org/2000/svg"><rect fill="#0E1730" height="44" rx="4" width="11" x="44" y="134"></rect><rect fill="#0E1730" height="44" rx="4" width="11" x="65" y="134"></rect><ellipse cx="49" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><ellipse cx="71" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><rect fill="#F59F00" height="54" rx="12" width="44" x="38" y="82"></rect><circle cx="60" cy="106" fill="#5EEAD4" r="7"></circle><path d="M38 92 L28 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="28" cy="126" fill="#0E1730" r="6"></circle><path d="M82 92 L92 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="92" cy="126" fill="#0E1730" r="6"></circle><rect fill="#F59F00" height="16" rx="3" width="6" x="26" y="48"></rect><rect fill="#F59F00" height="16" rx="3" width="6" x="88" y="48"></rect><rect fill="#FFB020" height="46" rx="13" width="56" x="32" y="34"></rect><rect fill="#0E1730" height="34" rx="9" width="44" x="38" y="40"></rect><circle cx="51" cy="54" fill="#5EEAD4" r="4.5"></circle><circle cx="69" cy="54" fill="#5EEAD4" r="4.5"></circle><path d="M52 63Q60 69 68 63" fill="none" stroke="#5EEAD4" stroke-linecap="round" stroke-width="2.4"></path><path d="M60 34V20" stroke="#0E1730" stroke-linecap="round" stroke-width="3"></path><circle cx="60" cy="17" fill="#E5484D" r="5"></circle></svg></div>
+</table></div><h3 class="has-spot">3.2 The CMO’s real job in one sentence</h3><figure class="spot r"><img alt="Vintage hand, pointing gesture illustration" class="spot-img" loading="lazy" src="assets/img/point.jpg"/></figure><blockquote><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span>
 <p><strong>Reduce the cost and time of turning the right strangers into trusting customers — and prove it with numbers.</strong></p>
 </blockquote><h3>3.3 What changes by stage</h3><div class="tw"><table>
 <thead>
@@ -598,7 +616,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <th>Your GTM job</th>
 <th>Main channels</th>
 <th>Spend</th>
-<th>Hours/week on GTM</th>
+<th>Hours/​week on GTM</th>
 </tr>
 </thead>
 <tbody>
@@ -613,7 +631,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <tr>
 <td><strong>1. Pre-launch</strong></td>
 <td>0</td>
-<td>Build waitlist/pre-sales; sharpen message</td>
+<td>Build waitlist/​pre-sales; sharpen message</td>
 <td>Content, communities, outbound</td>
 <td>~$0–200</td>
 <td>15–20</td>
@@ -637,7 +655,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <tr>
 <td><strong>4. Scale-up (50→200)</strong></td>
 <td>50–200</td>
-<td>Document playbooks; hire first marketer/SDR</td>
+<td>Document playbooks; hire first marketer/​SDR</td>
 <td>Primary channel at volume; partners; paid tests</td>
 <td>10–20% of revenue</td>
 <td>10–15 (as manager)</td>
@@ -655,8 +673,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <li><strong>Do yourself (never delegate early):</strong> customer interviews, first 20 sales calls, positioning decisions, founder voice content, pricing decisions.</li>
 <li><strong>Delegate (freelancers/agency) when you have a script:</strong> design, video editing, SEO audits, list building, landing page build, ad creative production.</li>
 <li><strong>Automate (AI/tools) once you’ve done it manually 20+ times:</strong> research, draft generation, follow-up reminders, reporting, social scheduling, lead enrichment, first-draft replies.</li>
-</ul><blockquote><span class="av" style="--k:#0B7285"><img alt="Nadia" src="assets/peeps/peep-38.svg"/></span>
-</blockquote><aside class="take"><img alt="Sam" class="take-peep" src="assets/peeps/peep-standing-18.svg"/>
+</ul><aside class="take"><img alt="Sam" class="take-peep" src="assets/peeps/peep-standing-18.svg"/>
 <div><div class="lbl"><span class="ico">✅</span> Key takeaways</div><ul><li>‘CMO’ is a function, not a title — you can run it.</li><li>Early on, focus on market, message and one channel.</li><li>Automate only what you have done by hand many times.</li></ul></div></aside></section><section class="part" id="part1" style="--accent:#7048E8">
 <div class="part-inner"><div class="part-text"><div class="pl">Part 1</div><h2>Strategy foundations</h2><p class="pblurb">Strategy is deciding who you serve, what you promise and how you will reach them — before spending a single dollar or hour on promotion.</p>
 <nav class="pcs"><a class="pc" href="#ch4"><b>4</b><span>The GTM system on one page</span></a><a class="pc" href="#ch5"><b>5</b><span>Market, ICP and beachhead</span></a><a class="pc" href="#ch6"><b>6</b><span>Customer discovery and research</span></a><a class="pc" href="#ch7"><b>7</b><span>Positioning and messaging</span></a><a class="pc" href="#ch8"><b>8</b><span>Offer, pricing and packaging</span></a><a class="pc" href="#ch9"><b>9</b><span>Choosing your GTM motion</span></a></nav></div>
@@ -920,7 +937,7 @@ Unlike [alternative], we [unique attribute/difference].
 <td>Setup fee objections; justify with deliverables</td>
 </tr>
 <tr>
-<td><strong>Revenue share/commission</strong></td>
+<td><strong>Revenue share/​commission</strong></td>
 <td>Marketplaces, merchant tools in low-trust markets</td>
 <td>Cash tracking; leakage</td>
 </tr>
@@ -982,7 +999,7 @@ Unlike [alternative], we [unique attribute/difference].
 </tr>
 <tr>
 <td><strong>Product-led growth (<abbr data-tip="Product-led growth." tabindex="0">PLG</abbr>)</strong></td>
-<td>Free/trial self-serve; product converts</td>
+<td>Free/​trial self-serve; product converts</td>
 <td>Low-price, fast time-to-value, individual users</td>
 <td>Product + onboarding investment</td>
 <td>High (product)</td>
@@ -995,9 +1012,9 @@ Unlike [alternative], we [unique attribute/difference].
 <td>Hire needed</td>
 </tr>
 <tr>
-<td><strong>Content/audience-led</strong></td>
+<td><strong>Content/​audience-led</strong></td>
 <td>Content builds trust → inbound</td>
-<td>Expert/consultative products, categories needing education</td>
+<td>Expert/​consultative products, categories needing education</td>
 <td>Slow, compounding</td>
 <td>High consistency</td>
 </tr>
@@ -1009,14 +1026,14 @@ Unlike [alternative], we [unique attribute/difference].
 <td>Medium-high</td>
 </tr>
 <tr>
-<td><strong>Partner/channel</strong></td>
-<td>Others sell/recommend for a cut</td>
+<td><strong>Partner/​channel</strong></td>
+<td>Others sell/​recommend for a cut</td>
 <td>Verticals with trusted intermediaries (agencies, accountants, consultants)</td>
 <td>Revenue share</td>
 <td>Medium</td>
 </tr>
 <tr>
-<td><strong>Marketplace/integration-led</strong></td>
+<td><strong>Marketplace/​integration-led</strong></td>
 <td>Distribution via an ecosystem (Shopify-like apps, WhatsApp BSP directories)</td>
 <td>When you extend a big platform</td>
 <td>Platform dependent</td>
@@ -1030,7 +1047,7 @@ Unlike [alternative], we [unique attribute/difference].
 <td>Medium</td>
 </tr>
 <tr>
-<td><strong>Vertical/embedded</strong></td>
+<td><strong>Vertical/​embedded</strong></td>
 <td>Deep niche solution with services</td>
 <td>Regulated or relationship-driven niches</td>
 <td>Medium</td>
@@ -1101,7 +1118,7 @@ Compounding (does it improve over time?)      1
 <td>DMs convert; visuals matter</td>
 </tr>
 <tr>
-<td><strong>TikTok / Reels / Shorts</strong></td>
+<td><strong>TikTok /​ Reels /​ Shorts</strong></td>
 <td>Mass reach, youth, e-commerce</td>
 <td>Short video</td>
 <td>Fast reach, shallow trust unless converted to owned channels</td>
@@ -1113,7 +1130,7 @@ Compounding (does it improve over time?)      1
 <td>Slow build, long shelf life</td>
 </tr>
 <tr>
-<td><strong>Facebook groups/pages</strong></td>
+<td><strong>Facebook groups/​pages</strong></td>
 <td>Local communities, merchants, large-population markets</td>
 <td>Posts, groups, Messenger</td>
 <td>Very large in some markets</td>
@@ -1125,7 +1142,7 @@ Compounding (does it improve over time?)      1
 <td>The best “owned” asset</td>
 </tr>
 <tr>
-<td><strong>Telegram/WhatsApp channels</strong></td>
+<td><strong>Telegram/​WhatsApp channels</strong></td>
 <td>Regions where messaging is the web</td>
 <td>Broadcasts, communities</td>
 <td>High engagement, needs permission</td>
@@ -1262,7 +1279,7 @@ Set a <strong>rejection quota</strong>: 5 asks/week (intros, comments, DMs) rega
 <td>“State of [niche] in [country] 2027”</td>
 </tr>
 <tr>
-<td>Template/calculator</td>
+<td>Template/​calculator</td>
 <td>Leads</td>
 <td>“<abbr data-tip="Return on investment — what you get back compared with what you spent." tabindex="0">ROI</abbr> calculator for DM response time”</td>
 </tr>
@@ -1443,9 +1460,9 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 </thead>
 <tbody>
 <tr>
-<td><strong>Meta (Facebook/Instagram)</strong></td>
+<td><strong>Meta (Facebook/​Instagram)</strong></td>
 <td>B2C, local <abbr data-tip="Small and medium-sized businesses." tabindex="0">SMBs</abbr>, e-commerce, high-reach markets</td>
-<td>Click-to-WhatsApp/Messenger ads suit DM-first markets</td>
+<td>Click-to-WhatsApp/​Messenger ads suit DM-first markets</td>
 </tr>
 <tr>
 <td><strong>Google Search</strong></td>
@@ -1468,12 +1485,12 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <td>Good for retargeting</td>
 </tr>
 <tr>
-<td><strong>Sponsored newsletters/podcasts</strong></td>
+<td><strong>Sponsored newsletters/​podcasts</strong></td>
 <td>Niche B2B</td>
 <td>Often better <abbr data-tip="Customer acquisition cost." tabindex="0">CAC</abbr> than social for specialized audiences</td>
 </tr>
 <tr>
-<td><strong>Influencer/creator</strong></td>
+<td><strong>Influencer/​creator</strong></td>
 <td>B2C, local trust</td>
 <td>Pay for performance where possible</td>
 </tr>
@@ -1583,7 +1600,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <td>10–30 hand-picked users</td>
 </tr>
 <tr>
-<td><strong>Waitlist/pre-sale</strong></td>
+<td><strong>Waitlist/​pre-sale</strong></td>
 <td>Validate demand, build list</td>
 <td>Landing page with a clear promise; paid early-access</td>
 </tr>
@@ -1714,10 +1731,10 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <tr>
 <td>“Too expensive”</td>
 <td>Value unclear or budget gap</td>
-<td>Return to quantified pain; offer smaller scope/pilot; compare cost of inaction</td>
+<td>Return to quantified pain; offer smaller scope/​pilot; compare cost of inaction</td>
 </tr>
 <tr>
-<td>“We’ll build it ourselves/use ChatGPT”</td>
+<td>“We’ll build it ourselves/​use ChatGPT”</td>
 <td>Control, cost, skill</td>
 <td>Acknowledge; show total cost of maintenance and risk; offer a hybrid</td>
 </tr>
@@ -1727,8 +1744,8 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <td>Ask about triggers; set a follow-up date; create a lightweight first step</td>
 </tr>
 <tr>
-<td>“Need to talk to my partner/team”</td>
-<td>Authority/fear</td>
+<td>“Need to talk to my partner/​team”</td>
+<td>Authority/​fear</td>
 <td>Offer to join a call; provide a one-pager and <abbr data-tip="Return on investment — what you get back compared with what you spent." tabindex="0">ROI</abbr> summary</td>
 </tr>
 <tr>
@@ -1747,9 +1764,9 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <td>Founder access, data portability, escrow of workflows, short terms, references</td>
 </tr>
 <tr>
-<td>“I need approval/security review”</td>
+<td>“I need approval/​security review”</td>
 <td>Compliance</td>
-<td>Provide a security/data-handling sheet; start with non-sensitive scope</td>
+<td>Provide a security/​data-handling sheet; start with non-sensitive scope</td>
 </tr>
 </tbody>
 </table></div><h3 class="has-spot">Stage 6: Closing and follow-up</h3><figure class="spot r"><img alt="Gold wedding rings png sticker" class="spot-img" loading="lazy" src="assets/img/rings.png"/></figure><ul>
@@ -1902,7 +1919,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <tbody>
 <tr>
 <td>1</td>
-<td>Qualified leads / week</td>
+<td>Qualified leads /​ week</td>
 <td>Leads meeting <abbr data-tip="Ideal customer profile." tabindex="0">ICP</abbr></td>
 <td>Demand health</td>
 </tr>
@@ -1910,11 +1927,11 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <td>2</td>
 <td>Lead → call rate</td>
 <td>Booked calls ÷ leads</td>
-<td>Offer/message quality</td>
+<td>Offer/​message quality</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Call → proposal/pilot</td>
+<td>Call → proposal/​pilot</td>
 <td></td>
 <td>Sales effectiveness</td>
 </tr>
@@ -1922,7 +1939,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <td>4</td>
 <td>Close rate</td>
 <td>Won ÷ qualified opportunities</td>
-<td>Positioning/pricing</td>
+<td>Positioning/​pricing</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1950,7 +1967,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 </tr>
 <tr>
 <td>9</td>
-<td>Net revenue retention / logo churn</td>
+<td>Net revenue retention /​ logo churn</td>
 <td></td>
 <td>Retention</td>
 </tr>
@@ -1963,13 +1980,13 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <tr>
 <td>11</td>
 <td>Channel contribution</td>
-<td>Customers/revenue by source</td>
+<td>Customers/​revenue by source</td>
 <td>Allocation</td>
 </tr>
 <tr>
 <td>12</td>
 <td>Founder time on <abbr data-tip="Go-to-market: everything needed to get the right people to discover, trust, buy, adopt and keep your product." tabindex="0">GTM</abbr></td>
-<td>Hours/week</td>
+<td>Hours/​week</td>
 <td>Operating discipline</td>
 </tr>
 </tbody>
@@ -2078,7 +2095,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 </tr>
 <tr>
 <td><strong>Mon–Fri</strong></td>
-<td>30 min/day</td>
+<td>30 min/​day</td>
 <td>Outbound: new sends + follow-ups</td>
 </tr>
 <tr>
@@ -2094,12 +2111,12 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <tr>
 <td><strong>Thu</strong></td>
 <td>2 hours</td>
-<td>Partnerships/community + engagement</td>
+<td>Partnerships/​community + engagement</td>
 </tr>
 <tr>
 <td><strong>Fri</strong></td>
 <td>90 min</td>
-<td>Customer success touchpoints + proof capture + weekly update/post</td>
+<td>Customer success touchpoints + proof capture + weekly update/​post</td>
 </tr>
 <tr>
 <td><strong>Daily</strong></td>
@@ -2152,22 +2169,22 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <tr>
 <td><abbr data-tip="Customer relationship management — a tool (or spreadsheet) tracking every lead and customer conversation." tabindex="0">CRM</abbr></td>
 <td>Spreadsheet → lightweight CRM</td>
-<td>Google Sheets/Airtable/Notion → HubSpot free/Pipedrive-type</td>
+<td>Google Sheets/​Airtable/​Notion → HubSpot free/​Pipedrive-type</td>
 </tr>
 <tr>
-<td>Website/landing</td>
+<td>Website/​landing</td>
 <td>Your own stack or no-code</td>
 <td>Next.js site you already have</td>
 </tr>
 <tr>
-<td>Email/newsletter</td>
+<td>Email/​newsletter</td>
 <td>ESP</td>
 <td>Newsletter platform or simple ESP</td>
 </tr>
 <tr>
 <td>Analytics</td>
 <td>Privacy-friendly analytics + product analytics</td>
-<td>Plausible/PostHog-type</td>
+<td>Plausible/​PostHog-type</td>
 </tr>
 <tr>
 <td>Scheduling</td>
@@ -2181,7 +2198,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 </tr>
 <tr>
 <td>Messaging</td>
-<td>WhatsApp Business / BSP</td>
+<td>WhatsApp Business /​ BSP</td>
 <td>Official API when scale needed</td>
 </tr>
 <tr>
@@ -2196,7 +2213,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 </tr>
 <tr>
 <td>Documentation</td>
-<td>Notion/Docs</td>
+<td>Notion/​Docs</td>
 <td>Experiment log, playbooks</td>
 </tr>
 </tbody>
@@ -2245,7 +2262,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <td>Prioritization</td>
 </tr>
 <tr>
-<td>Support/onboarding</td>
+<td>Support/​onboarding</td>
 <td>First-line answers, guides</td>
 <td>Escalation, empathy</td>
 </tr>
@@ -2361,12 +2378,12 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <tr>
 <td>Day 28</td>
 <td>≥ 2% positive reply rate; ≥ 8 calls</td>
-<td>Revisit ICP/trigger/offer</td>
+<td>Revisit ICP/​trigger/​offer</td>
 </tr>
 <tr>
 <td>Day 60</td>
 <td>≥ 3 paid customers</td>
-<td>Reduce scope/price; fix demo; re-interview lost deals</td>
+<td>Reduce scope/​price; fix demo; re-interview lost deals</td>
 </tr>
 <tr>
 <td>Day 90</td>
@@ -2375,8 +2392,8 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 </tr>
 <tr>
 <td>Month 6</td>
-<td><abbr data-tip="Customer acquisition cost." tabindex="0">CAC</abbr> payback &lt; 12 months; churn &lt; 5%/month</td>
-<td>Fix onboarding/pricing before scaling</td>
+<td><abbr data-tip="Customer acquisition cost." tabindex="0">CAC</abbr> payback &lt; 12 months; churn &lt; 5%/​month</td>
+<td>Fix onboarding/​pricing before scaling</td>
 </tr>
 </tbody>
 </table></div><h3>Risks</h3><p>Over-customization, discounting without proof, stalled pipeline from poor follow-up, product bugs hurting trust.</p><aside class="take"><img alt="Sam" class="take-peep" src="assets/peeps/peep-standing-18.svg"/>
@@ -2569,7 +2586,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <div class="bubble-row"><span class="av big" style="--k:#0B7285"><img alt="Nadia" src="assets/peeps/peep-38.svg"/></span><div class="bubble"><b>Nadia</b>Trust here is personal. A recommendation from someone I know beats any ad.</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>Going to market in Algeria and the Maghreb has its own rules: social platforms and WhatsApp dominate, cash and local payment methods matter, French, Arabic and Darija all play a role, and personal trust beats brand polish. This chapter adapts every earlier idea to that reality.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>The local channel landscape</li><li>How to adjust your positioning</li><li>Tactics that fit the region</li><li>Payments and billing realities</li><li>Serving a global audience from a local base</li><li>Region-specific risks</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch31-algeria-and-maghreb-gtm-specifics.md">📋 Copy chapter as Markdown</button><a href="md/ch31-algeria-and-maghreb-gtm-specifics.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><blockquote><span class="av" style="--k:#0B7285"><img alt="Nadia" src="assets/peeps/peep-38.svg"/></span><div class="av"><svg viewbox="22 12 76 76" xmlns="http://www.w3.org/2000/svg"><rect fill="#0E1730" height="44" rx="4" width="11" x="44" y="134"></rect><rect fill="#0E1730" height="44" rx="4" width="11" x="65" y="134"></rect><ellipse cx="49" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><ellipse cx="71" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><rect fill="#F59F00" height="54" rx="12" width="44" x="38" y="82"></rect><circle cx="60" cy="106" fill="#5EEAD4" r="7"></circle><path d="M38 92 L28 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="28" cy="126" fill="#0E1730" r="6"></circle><path d="M82 92 L92 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="92" cy="126" fill="#0E1730" r="6"></circle><rect fill="#F59F00" height="16" rx="3" width="6" x="26" y="48"></rect><rect fill="#F59F00" height="16" rx="3" width="6" x="88" y="48"></rect><rect fill="#FFB020" height="46" rx="13" width="56" x="32" y="34"></rect><rect fill="#0E1730" height="34" rx="9" width="44" x="38" y="40"></rect><circle cx="51" cy="54" fill="#5EEAD4" r="4.5"></circle><circle cx="69" cy="54" fill="#5EEAD4" r="4.5"></circle><path d="M52 63Q60 69 68 63" fill="none" stroke="#5EEAD4" stroke-linecap="round" stroke-width="2.4"></path><path d="M60 34V20" stroke="#0E1730" stroke-linecap="round" stroke-width="3"></path><circle cx="60" cy="17" fill="#E5484D" r="5"></circle></svg></div>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch31-algeria-and-maghreb-gtm-specifics.md">📋 Copy chapter as Markdown</button><a href="md/ch31-algeria-and-maghreb-gtm-specifics.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><blockquote><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span>
 <p>This chapter is based on public data and common practices; verify details (laws, fees, platform policies) before acting. Local regulations change; consult local counsel and your payment/telecom providers.</p>
 </blockquote><h3>31.1 The channel landscape</h3><ul>
 <li><strong>Social media is the web.</strong> DataReportal reported about 29.4 million social media user identities in Algeria in October 2026 (around 61% of the population). NapoleonCat shows <strong>Facebook</strong> with roughly 35 million users, and <strong>Instagram</strong> with about 14.7 million (about 31% of the population), with the 25–34 age group the largest on Instagram. Facebook’s reach dominates; Instagram is strong for urban, younger, and brand-conscious audiences; TikTok is significant among youth; <strong>YouTube</strong> is key for tutorials; <strong>WhatsApp/Messenger</strong> are the transaction channels. Use these numbers directionally; ad-platform reach estimates differ from audited user counts.</li>
@@ -2616,7 +2633,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <div class="bubble-row"><span class="av big" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span><div class="bubble"><b>Pixel</b>This is how you build someone like me — with memory, skills, guardrails and tests.</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>This chapter is a product spec for building an ‘AI CMO’ — an AI system that runs the GTM loop alongside a founder. It explains the data it needs (its ‘brain’), the specialised agents, the weekly loop, guardrails that keep it safe, and how to test whether it's any good.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>Who the AI CMO is for and its job</li><li>The core data model (the ‘GTM Brain’)</li><li>Each agent module and what it does</li><li>The weekly loop</li><li>Guardrails and evaluation</li><li>Moats, packaging and build order</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch32-product-blueprint-agents-data-workflows-guardrails-evals.md">📋 Copy chapter as Markdown</button><a href="md/ch32-product-blueprint-agents-data-workflows-guardrails-evals.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><p>This chapter turns the book into a product spec. The thesis: <strong>a useful AI <abbr data-tip="Chief Marketing Officer — here meaning the marketing function, which you can run yourself." tabindex="0">CMO</abbr> is not a content generator; it is a diagnostic, planning, execution, and accountability system built on a structured model of the founder’s GTM.</strong></p><h3 class="has-spot">32.1 Who the product is for, and the job</h3><figure class="spot r"><img alt="Archery target png sticker, object" class="spot-img" loading="lazy" src="assets/img/target.png"/></figure><p><strong>User:</strong> technical or domain-expert founder, 0–50 customers, no marketing background, no mentors, 5–20 hours/week for <abbr data-tip="Go-to-market: everything needed to get the right people to discover, trust, buy, adopt and keep your product." tabindex="0">GTM</abbr>.</p><p><strong>Job to be done:</strong></p><blockquote><span class="av" style="--k:#0B7285"><img alt="Nadia" src="assets/peeps/peep-38.svg"/></span><div class="av"><svg viewbox="22 12 76 76" xmlns="http://www.w3.org/2000/svg"><rect fill="#0E1730" height="44" rx="4" width="11" x="44" y="134"></rect><rect fill="#0E1730" height="44" rx="4" width="11" x="65" y="134"></rect><ellipse cx="49" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><ellipse cx="71" cy="180" fill="#F59F00" rx="12" ry="5"></ellipse><rect fill="#F59F00" height="54" rx="12" width="44" x="38" y="82"></rect><circle cx="60" cy="106" fill="#5EEAD4" r="7"></circle><path d="M38 92 L28 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="28" cy="126" fill="#0E1730" r="6"></circle><path d="M82 92 L92 126" fill="none" stroke="#F59F00" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"></path><circle cx="92" cy="126" fill="#0E1730" r="6"></circle><rect fill="#F59F00" height="16" rx="3" width="6" x="26" y="48"></rect><rect fill="#F59F00" height="16" rx="3" width="6" x="88" y="48"></rect><rect fill="#FFB020" height="46" rx="13" width="56" x="32" y="34"></rect><rect fill="#0E1730" height="34" rx="9" width="44" x="38" y="40"></rect><circle cx="51" cy="54" fill="#5EEAD4" r="4.5"></circle><circle cx="69" cy="54" fill="#5EEAD4" r="4.5"></circle><path d="M52 63Q60 69 68 63" fill="none" stroke="#5EEAD4" stroke-linecap="round" stroke-width="2.4"></path><path d="M60 34V20" stroke="#0E1730" stroke-linecap="round" stroke-width="3"></path><circle cx="60" cy="17" fill="#E5484D" r="5"></circle></svg></div>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch32-product-blueprint-agents-data-workflows-guardrails-evals.md">📋 Copy chapter as Markdown</button><a href="md/ch32-product-blueprint-agents-data-workflows-guardrails-evals.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><p>This chapter turns the book into a product spec. The thesis: <strong>a useful AI <abbr data-tip="Chief Marketing Officer — here meaning the marketing function, which you can run yourself." tabindex="0">CMO</abbr> is not a content generator; it is a diagnostic, planning, execution, and accountability system built on a structured model of the founder’s GTM.</strong></p><h3 class="has-spot">32.1 Who the product is for, and the job</h3><figure class="spot r"><img alt="Archery target png sticker, object" class="spot-img" loading="lazy" src="assets/img/target.png"/></figure><p><strong>User:</strong> technical or domain-expert founder, 0–50 customers, no marketing background, no mentors, 5–20 hours/week for <abbr data-tip="Go-to-market: everything needed to get the right people to discover, trust, buy, adopt and keep your product." tabindex="0">GTM</abbr>.</p><p><strong>Job to be done:</strong></p><blockquote><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span>
 <p>When I’ve built something but don’t know how to get customers, help me decide what to do this week, do the heavy lifting where AI is reliable, and keep me honest — so I get to my first customers and a repeatable channel without wasting months.</p>
 </blockquote><p><strong>Why founders would pay:</strong> speed to first customers, avoiding expensive mistakes, accountability, a “senior marketer’s judgment” on tap, and execution leverage.</p><h3 class="has-spot">32.2 Principles</h3><figure class="spot l"><img alt="Compass object png sticker vintage" class="spot-img" loading="lazy" src="assets/img/compass.png"/></figure><ol>
 <li><strong>Diagnose before prescribing.</strong> Start from the 30 problems (Ch. 2) and the stage model (Ch. 3).</li>
@@ -2671,7 +2688,7 @@ Calendar/cadence: commitments, completion history
 <td><strong>4. Positioning studio</strong></td>
 <td>Insights, alternatives</td>
 <td>Positioning statement, messaging house, headline variants, “skeptical buyer” stress tests</td>
-<td>Choose/edit</td>
+<td>Choose/​edit</td>
 </tr>
 <tr>
 <td><strong>5. Offer &amp; pricing advisor</strong></td>
@@ -2682,18 +2699,18 @@ Calendar/cadence: commitments, completion history
 <tr>
 <td><strong>6. Channel strategist</strong></td>
 <td>Motion matrix inputs</td>
-<td>Primary/secondary channel with rationale; 90-day plan</td>
+<td>Primary/​secondary channel with rationale; 90-day plan</td>
 <td>Approve</td>
 </tr>
 <tr>
 <td><strong>7. Content engine</strong></td>
 <td>Pillars, <abbr data-tip="Voice of customer." tabindex="0">VOC</abbr>, product data</td>
 <td>Idea backlog, drafts, repurposing (1→10), content calendar, hooks, scripts</td>
-<td>Edit/approve before posting</td>
+<td>Edit/​approve before posting</td>
 </tr>
 <tr>
-<td><strong>8. <abbr data-tip="Search engine optimisation — helping your pages appear in Google and other search engines." tabindex="0">SEO</abbr>/GEO engine</strong></td>
-<td>Keyword/question research, prompt set</td>
+<td><strong>8. <abbr data-tip="Search engine optimisation — helping your pages appear in Google and other search engines." tabindex="0">SEO</abbr>/​GEO engine</strong></td>
+<td>Keyword/​question research, prompt set</td>
 <td>Page briefs, structured outlines, schema suggestions, AI-visibility audits, citation-gap lists, third-party mention targets</td>
 <td>Approve; add proprietary insight</td>
 </tr>
@@ -2705,8 +2722,8 @@ Calendar/cadence: commitments, completion history
 </tr>
 <tr>
 <td><strong>10. Sales assistant</strong></td>
-<td>Call recordings/notes, <abbr data-tip="Customer relationship management — a tool (or spreadsheet) tracking every lead and customer conversation." tabindex="0">CRM</abbr></td>
-<td>Call prep, recap emails, objection library, proposal/pilot drafts, mutual action plans</td>
+<td>Call recordings/​notes, <abbr data-tip="Customer relationship management — a tool (or spreadsheet) tracking every lead and customer conversation." tabindex="0">CRM</abbr></td>
+<td>Call prep, recap emails, objection library, proposal/​pilot drafts, mutual action plans</td>
 <td>Review before sending</td>
 </tr>
 <tr>
@@ -2728,9 +2745,9 @@ Calendar/cadence: commitments, completion history
 <td>Approve outreach</td>
 </tr>
 <tr>
-<td><strong>14. Regional/local adapter</strong></td>
-<td>Country/language/channel config</td>
-<td>Local-language variants, channel norms, payment/billing considerations</td>
+<td><strong>14. Regional/​local adapter</strong></td>
+<td>Country/​language/​channel config</td>
+<td>Local-language variants, channel norms, payment/​billing considerations</td>
 <td>Native-speaker review</td>
 </tr>
 </tbody>
