@@ -288,7 +288,9 @@ abbr[data-tip]:hover::after,abbr[data-tip]:focus::after{content:attr(data-tip);p
  *{filter:none!important;box-shadow:none!important;text-shadow:none!important}
  abbr[data-tip]::after{display:none}
  .dg,figure,.pg>.prob,.road,.tcard{break-inside:avoid}
- .tw{break-inside:avoid;margin:3mm 0}thead{display:table-header-group}tr,th,td{break-inside:avoid;page-break-inside:avoid}
+ main>section.ch>.pg,main>section.ch>.grp{margin-left:0!important;margin-right:0!important}.pg{grid-template-columns:1fr 1fr!important;gap:3.5mm}.prob{padding:4mm 4mm 0}.pfix{margin:auto -4mm 0;padding:3mm 4mm}.prow{grid-template-columns:22mm 1fr}.prob h4{font-size:12pt}.prow p,.pfix>div{font-size:9.5pt}
+ .tw{margin:3mm 0}.tw.short{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}
+ p:has(+figure.tpl),p:has(+.tw){break-after:avoid}
  h2,h3,h4,.grp{break-after:avoid}
  p{orphans:3;widows:3}
 }
@@ -431,7 +433,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <li><strong>Do things that don’t scale first.</strong> Manual outreach, hand-onboarding, personal DMs. Automate only what you’ve done by hand 20+ times.</li>
 <li><strong>Own an audience asset.</strong> Rented reach (ads, platform algorithms) disappears; an email list, a community, and a recognizable point of view compound.</li>
 <li><strong>Measure the smallest thing that tells you the truth.</strong> Replies, calls booked, activations — not impressions.</li>
-</ol><h3 class="has-spot">1.4 The failure modes that kill technical founders</h3><figure class="spot r"><img alt="Halloween tombstone png sticker vintage" class="spot-img" loading="lazy" src="assets/img/tombstone.png"/></figure><div class="tw"><table>
+</ol><h3 class="has-spot">1.4 The failure modes that kill technical founders</h3><figure class="spot r"><img alt="Halloween tombstone png sticker vintage" class="spot-img" loading="lazy" src="assets/img/tombstone.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Failure mode</th>
@@ -523,7 +525,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 <div class="bubble-row"><span class="av big" style="--k:#3B5BFF"><img alt="Sam" src="assets/peeps/peep-54.svg"/></span><div class="bubble"><b>Sam</b>I'm not a marketer. What does a CMO actually <i>do</i> all day?</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>A CMO (Chief Marketing Officer) is simply the person responsible for getting the right people to find, trust and buy your product. At your stage that person is <b>you</b>. This chapter breaks the job into twelve plain functions so you can see which ones to do yourself, which to hand off, and which to automate.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>The twelve functions inside the marketing job</li><li>The CMO's real job in one sentence</li><li>How the job changes as you grow</li><li>What to do yourself, delegate or automate</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch03-what-a-cmo-gtm-lead-actually-does.md">📋 Copy chapter as Markdown</button><a href="md/ch03-what-a-cmo-gtm-lead-actually-does.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3>3.1 The twelve functions</h3><p>A full-time <abbr data-tip="Chief Marketing Officer — here meaning the marketing function, which you can run yourself." tabindex="0">CMO</abbr> or head of GTM covers these functions. At seed stage, <em>you</em> cover all twelve — badly at first. The point is to know the list so nothing important is silently missing.</p><div class="tw"><table>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch03-what-a-cmo-gtm-lead-actually-does.md">📋 Copy chapter as Markdown</button><a href="md/ch03-what-a-cmo-gtm-lead-actually-does.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3>3.1 The twelve functions</h3><p>A full-time <abbr data-tip="Chief Marketing Officer — here meaning the marketing function, which you can run yourself." tabindex="0">CMO</abbr> or head of GTM covers these functions. At seed stage, <em>you</em> cover all twelve — badly at first. The point is to know the list so nothing important is silently missing.</p><div class="tw short"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -608,7 +610,7 @@ You are usually weak at: ambiguity-heavy human work — positioning, storytellin
 </tbody>
 </table></div><h3 class="has-spot">3.2 The CMO’s real job in one sentence</h3><figure class="spot r"><img alt="Vintage hand, pointing gesture illustration" class="spot-img" loading="lazy" src="assets/img/point.jpg"/></figure><blockquote><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span>
 <p><strong>Reduce the cost and time of turning the right strangers into trusting customers — and prove it with numbers.</strong></p>
-</blockquote><h3>3.3 What changes by stage</h3><div class="tw"><table>
+</blockquote><h3>3.3 What changes by stage</h3><div class="tw short"><table>
 <thead>
 <tr>
 <th>Stage</th>
@@ -785,7 +787,7 @@ so I can [outcome], instead of [current workaround].
 <li>App store and G2/Capterra/Trustpilot reviews of competitors (especially 2–3★ reviews)</li>
 <li>Support tickets, sales calls, DMs</li>
 <li>Job posts (what skills/tools they hire for reveals pain)</li>
-</ul><p>Save phrases verbatim in a spreadsheet with source, date, and tag. <strong>Never paraphrase before you’ve built a bank of 100 phrases.</strong> Your headlines will come from this bank.</p><h3 class="rec has-spot" data-r="🧪 Recipe D">Competitor and alternative analysis</h3><figure class="spot l"><img alt="Antique binoculars png drawing vintage" class="spot-img" loading="lazy" src="assets/img/binoculars.png"/></figure><p>Make a table of 8–12 alternatives, including non-software ones:</p><div class="tw"><table>
+</ul><p>Save phrases verbatim in a spreadsheet with source, date, and tag. <strong>Never paraphrase before you’ve built a bank of 100 phrases.</strong> Your headlines will come from this bank.</p><h3 class="rec has-spot" data-r="🧪 Recipe D">Competitor and alternative analysis</h3><figure class="spot l"><img alt="Antique binoculars png drawing vintage" class="spot-img" loading="lazy" src="assets/img/binoculars.png"/></figure><p>Make a table of 8–12 alternatives, including non-software ones:</p><div class="tw short"><table>
 <thead>
 <tr>
 <th>Alternative</th>
@@ -897,7 +899,7 @@ Unlike [alternative], we [unique attribute/difference].
 <li><strong>Risk reversal</strong> (trial, refund, pilot, performance clause)</li>
 <li><strong>Urgency/scarcity</strong> (only if real: cohort start date, founding-customer slots)</li>
 <li><strong>Proof</strong> (case, numbers, logos, quotes)</li>
-</ol><h3 class="has-spot">Pricing models</h3><figure class="spot l"><img alt="Hand holding png coins sticker" class="spot-img" loading="lazy" src="assets/img/coins.png"/></figure><div class="tw"><table>
+</ol><h3 class="has-spot">Pricing models</h3><figure class="spot l"><img alt="Hand holding png coins sticker" class="spot-img" loading="lazy" src="assets/img/coins.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -979,7 +981,7 @@ Unlike [alternative], we [unique attribute/difference].
 <div class="bubble-row"><span class="av big" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-93.svg"/></span><div class="bubble"><b>Pixel</b>Choose one main motion and one backup. Running five at once means none gets enough fuel.</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>A <b>GTM motion</b> is the main way customers come to buy: they try it themselves (product-led), a salesperson guides them (sales-led), they find you through content and communities, or partners bring them. Different vehicles suit different trips — the right one depends mostly on your price and your buyer.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>The main GTM motions explained</li><li>A scoring matrix to choose yours</li><li>Rules of thumb by price point</li><li>The ‘one primary, one secondary’ rule</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch09-choosing-your-gtm-motion.md">📋 Copy chapter as Markdown</button><a href="md/ch09-choosing-your-gtm-motion.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3 class="has-spot">The motions</h3><figure class="spot r"><img alt="Vintage race car png sticker" class="spot-img" loading="lazy" src="assets/img/racecar.png"/></figure><div class="tw"><table>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch09-choosing-your-gtm-motion.md">📋 Copy chapter as Markdown</button><a href="md/ch09-choosing-your-gtm-motion.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3 class="has-spot">The motions</h3><figure class="spot r"><img alt="Vintage race car png sticker" class="spot-img" loading="lazy" src="assets/img/racecar.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Motion</th>
@@ -1089,7 +1091,7 @@ Compounding (does it improve over time?)      1
 <li><strong>Your customer’s problem</strong> (educational): how to solve [pain] — tactical, specific, from your interviews.</li>
 <li><strong>Your craft/behind-the-scenes</strong> (build in public): decisions, numbers, mistakes, architecture explained simply.</li>
 <li><strong>Your point of view</strong> (opinion): what the industry gets wrong; what you believe.</li>
-</ol><p>Add one <em>proof</em> format per week: customer wins, before/after, screenshots, metrics.</p><h3 class="has-spot">Step 2 — Pick one primary platform (and one distribution backup)</h3><figure class="spot l"><img alt="Blank flag png sticker illustration" class="spot-img" loading="lazy" src="assets/img/flag.png"/></figure><p>Choose where <strong>your <abbr data-tip="Ideal customer profile." tabindex="0">ICP</abbr> already spends attention</strong>:</p><div class="tw"><table>
+</ol><p>Add one <em>proof</em> format per week: customer wins, before/after, screenshots, metrics.</p><h3 class="has-spot">Step 2 — Pick one primary platform (and one distribution backup)</h3><figure class="spot l"><img alt="Blank flag png sticker illustration" class="spot-img" loading="lazy" src="assets/img/flag.png"/></figure><p>Choose where <strong>your <abbr data-tip="Ideal customer profile." tabindex="0">ICP</abbr> already spends attention</strong>:</p><div class="tw short"><table>
 <thead>
 <tr>
 <th>Platform</th>
@@ -1259,7 +1261,7 @@ Set a <strong>rejection quota</strong>: 5 asks/week (intros, comments, DMs) rega
 - Migration notes
 - FAQ (5–8 real questions)
 - Proof: quote, number, customer
-</code></pre></figure><p>Honesty converts better and is more likely to be cited.</p><h3 class="has-spot">Content types and what each is for</h3><figure class="spot r"><img alt="Open book png sticker, vintage" class="spot-img" loading="lazy" src="assets/img/openbook.png"/></figure><div class="tw"><table>
+</code></pre></figure><p>Honesty converts better and is more likely to be cited.</p><h3 class="has-spot">Content types and what each is for</h3><figure class="spot r"><img alt="Open book png sticker, vintage" class="spot-img" loading="lazy" src="assets/img/openbook.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Type</th>
@@ -1381,7 +1383,7 @@ Can I show you a 60-second example using your own page?
 </li>
 <li>Track per message variant: delivered, replies, positive replies, calls booked.</li>
 <li><strong>Review at 50 sends</strong>: if positive reply rate &lt; 2% → revisit ICP/signal/offer <em>before</em> touching copy; if replies are positive but no calls → fix the ask.</li>
-</ul><h3 class="has-spot">Cold calling and voice notes</h3><figure class="spot l"><img alt="Retro rotary telephone png sticker" class="spot-img" loading="lazy" src="assets/img/phone.png"/></figure><p>Underrated for high-<abbr data-tip="Annual contract value / average revenue per account." tabindex="0">ACV</abbr> or local markets. A 20-second voice note on WhatsApp/LinkedIn referencing something specific often outperforms text. For calls, use the script in Appendix A5.</p><h3 class="has-spot">Reply handling playbook</h3><figure class="spot r"><img alt="Mail box png sticker, transparent" class="spot-img" loading="lazy" src="assets/img/mailbox.png"/></figure><div class="tw"><table>
+</ul><h3 class="has-spot">Cold calling and voice notes</h3><figure class="spot l"><img alt="Retro rotary telephone png sticker" class="spot-img" loading="lazy" src="assets/img/phone.png"/></figure><p>Underrated for high-<abbr data-tip="Annual contract value / average revenue per account." tabindex="0">ACV</abbr> or local markets. A 20-second voice note on WhatsApp/LinkedIn referencing something specific often outperforms text. For calls, use the script in Appendix A5.</p><h3 class="has-spot">Reply handling playbook</h3><figure class="spot r"><img alt="Mail box png sticker, transparent" class="spot-img" loading="lazy" src="assets/img/mailbox.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Reply type</th>
@@ -1450,7 +1452,7 @@ Can I show you a 60-second example using your own page?
 Expected lifetime (months) = 1 / monthly churn
 LTV = contribution/month × lifetime
 Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-cash founders
-</code></pre></figure><p>Use conservative churn assumptions early (e.g., 5–10% monthly for <abbr data-tip="Small and medium-sized businesses." tabindex="0">SMB</abbr>) until you have data.</p><h3 class="has-spot">Channel selection</h3><figure class="spot r"><img alt="Blank sign png sticker illustration" class="spot-img" loading="lazy" src="assets/img/signpost.png"/></figure><div class="tw"><table>
+</code></pre></figure><p>Use conservative churn assumptions early (e.g., 5–10% monthly for <abbr data-tip="Small and medium-sized businesses." tabindex="0">SMB</abbr>) until you have data.</p><h3 class="has-spot">Channel selection</h3><figure class="spot r"><img alt="Blank sign png sticker illustration" class="spot-img" loading="lazy" src="assets/img/signpost.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Channel</th>
@@ -1585,7 +1587,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <div class="bubble-row"><span class="av big" style="--k:#3B5BFF"><img alt="Sam" src="assets/peeps/peep-54.svg"/></span><div class="bubble"><b>Sam</b>I'm saving everything for one huge launch day!</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>A launch is a planned moment to announce something new. The big lesson: one launch day rarely makes a company. Instead, plan a ‘launch ladder’ — many smaller launches (to your list, communities, Product Hunt, local press) spread over weeks, each building on the last.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>The launch ladder</li><li>A six-week launch plan</li><li>Product Hunt tips</li><li>How to run local launches</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch15-launches.md">📋 Copy chapter as Markdown</button><a href="md/ch15-launches.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><div class="card why"><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-60.svg"/></span><div class="cl">Why it matters</div><p>A launch is a <strong>concentrated burst of attention</strong>, useful for proof, learning, and momentum — not a magic switch. The best launches are the <em>last step</em> of a campaign that began weeks earlier.</p></div><h3 class="has-spot">The launch ladder (use several, not one)</h3><figure class="spot r"><img alt="Ladder png sticker, tool vintage" class="spot-img" loading="lazy" src="assets/img/ladder.png"/></figure><div class="tw"><table>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch15-launches.md">📋 Copy chapter as Markdown</button><a href="md/ch15-launches.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><div class="card why"><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-60.svg"/></span><div class="cl">Why it matters</div><p>A launch is a <strong>concentrated burst of attention</strong>, useful for proof, learning, and momentum — not a magic switch. The best launches are the <em>last step</em> of a campaign that began weeks earlier.</p></div><h3 class="has-spot">The launch ladder (use several, not one)</h3><figure class="spot r"><img alt="Ladder png sticker, tool vintage" class="spot-img" loading="lazy" src="assets/img/ladder.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Rung</th>
@@ -1719,7 +1721,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <li>Fixed price (or setup + monthly), credited toward the annual plan on success.</li>
 <li>Weekly check-in, a written review at the end, a decision meeting booked <em>at the start</em>.</li>
 <li>Exit criteria both sides agree to.</li>
-</ul><h3 class="has-spot">Stage 5: Objection handling</h3><figure class="spot l"><img alt="Armored knight png sticker historic" class="spot-img" loading="lazy" src="assets/img/knight.png"/></figure><div class="tw"><table>
+</ul><h3 class="has-spot">Stage 5: Objection handling</h3><figure class="spot l"><img alt="Armored knight png sticker historic" class="spot-img" loading="lazy" src="assets/img/knight.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Objection</th>
@@ -1907,7 +1909,7 @@ Target CAC ≤ LTV/3 and payback ≤ 6–12 months (SMB SaaS), shorter for low-c
 <div class="bubble-row"><span class="av big" style="--k:#3B5BFF"><img alt="Sam" src="assets/peeps/peep-47.svg"/></span><div class="bubble"><b>Sam</b>Finally — numbers! But which ones actually matter?</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>Metrics are how you know whether your GTM is working. You don't need fancy software — a spreadsheet and a dozen numbers are enough. The key is a <b>metric tree</b>: one goal at the top (like revenue), broken into the smaller numbers that drive it.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>How a metric tree works</li><li>The core 12 metrics</li><li>Attribution without expensive tools</li><li>A one-screen weekly dashboard</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch20-metrics-and-dashboards.md">📋 Copy chapter as Markdown</button><a href="md/ch20-metrics-and-dashboards.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><div class="card why"><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-60.svg"/></span><div class="cl">Why it matters</div><p>You can’t improve what you can’t see; but dashboards with 40 metrics create paralysis. Use a <strong>metric tree</strong>: one outcome metric, a few drivers, and leading indicators you control.</p></div><h3 class="has-spot">The metric tree (B2B SaaS example)</h3><figure class="spot r"><img alt="Houseplant png sticker, transparent background" class="spot-img" loading="lazy" src="assets/img/seedling.png"/></figure><div class="dg tree"><div class="root">Revenue growth (<abbr data-tip="Monthly recurring revenue — subscription revenue you can expect every month." tabindex="0">MRR</abbr>)</div><div class="br"><div><div class="bn">New customers</div><ul><li>Qualified leads (by channel)</li><li>Lead → opportunity rate</li><li>Opportunity → customer rate</li></ul></div><div><div class="bn">Expansion</div><ul><li>Upsell</li><li>Usage</li></ul></div><div><div class="bn">Churn (logo &amp; revenue)</div><ul><li>Activation rate</li><li>Product usage / health</li></ul></div></div></div><h3 class="has-spot">The core 12 metrics</h3><figure class="spot l"><img alt="Archery target png sticker, object" class="spot-img" loading="lazy" src="assets/img/target.png"/></figure><div class="tw"><table>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch20-metrics-and-dashboards.md">📋 Copy chapter as Markdown</button><a href="md/ch20-metrics-and-dashboards.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><div class="card why"><span class="av" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-60.svg"/></span><div class="cl">Why it matters</div><p>You can’t improve what you can’t see; but dashboards with 40 metrics create paralysis. Use a <strong>metric tree</strong>: one outcome metric, a few drivers, and leading indicators you control.</p></div><h3 class="has-spot">The metric tree (B2B SaaS example)</h3><figure class="spot r"><img alt="Houseplant png sticker, transparent background" class="spot-img" loading="lazy" src="assets/img/seedling.png"/></figure><div class="dg tree"><div class="root">Revenue growth (<abbr data-tip="Monthly recurring revenue — subscription revenue you can expect every month." tabindex="0">MRR</abbr>)</div><div class="br"><div><div class="bn">New customers</div><ul><li>Qualified leads (by channel)</li><li>Lead → opportunity rate</li><li>Opportunity → customer rate</li></ul></div><div><div class="bn">Expansion</div><ul><li>Upsell</li><li>Usage</li></ul></div><div><div class="bn">Churn (logo &amp; revenue)</div><ul><li>Activation rate</li><li>Product usage / health</li></ul></div></div></div><h3 class="has-spot">The core 12 metrics</h3><figure class="spot l"><img alt="Archery target png sticker, object" class="spot-img" loading="lazy" src="assets/img/target.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -2079,7 +2081,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <div class="bubble-row"><span class="av big" style="--k:#3B5BFF"><img alt="Sam" src="assets/peeps/peep-33.svg"/></span><div class="bubble"><b>Sam</b>I'm also the CTO. How many hours a week does this take?</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>Cadence means doing the right GTM activities on a fixed schedule — daily, weekly, monthly and quarterly — so marketing happens even when you'd rather code. This chapter gives a sample 20-hour week, review rituals, and psychology tricks to make rejection easier.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>A weekly rhythm for a technical founder</li><li>Monthly and quarterly reviews</li><li>Time and rejection quotas that make it easier</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch22-cadences-and-time-budgets.md">📋 Copy chapter as Markdown</button><a href="md/ch22-cadences-and-time-budgets.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3 class="has-spot">The weekly rhythm (technical founder, ~20 GTM hours/week)</h3><figure class="spot r"><img alt="Mexican calendar png sticker, vintage" class="spot-img" loading="lazy" src="assets/img/calendar.png"/></figure><div class="tw"><table>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch22-cadences-and-time-budgets.md">📋 Copy chapter as Markdown</button><a href="md/ch22-cadences-and-time-budgets.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3 class="has-spot">The weekly rhythm (technical founder, ~20 GTM hours/week)</h3><figure class="spot r"><img alt="Mexican calendar png sticker, vintage" class="spot-img" loading="lazy" src="assets/img/calendar.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Day</th>
@@ -2157,7 +2159,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <div class="bubble-row"><span class="av big" style="--k:#F59F00"><img alt="Pixel" src="assets/peeps/peep-89.svg"/></span><div class="bubble"><b>Pixel</b>I can draft, research and remind. But you approve everything that goes out.</div></div>
 <div class="plain"><div class="lbl"><span class="ico">💡</span> In plain English</div><p>You need surprisingly few tools to start — roughly $100 a month covers the basics. AI is a great assistant for research, drafts and analysis, but it hurts when it replaces real customer conversations or floods the world with generic content.</p></div>
 <div class="learn"><div class="lbl"><span class="ico">🧭</span> In this chapter you’ll learn</div><ul><li>A minimum tool stack under ~$100/month</li><li>Where AI genuinely helps</li><li>Where AI hurts</li><li>Prompts that turn AI into a CMO sparring partner</li></ul></div>
-</div><div class="mdbar"><button class="mdcopy" data-md="md/ch23-tools-and-ai-leverage.md">📋 Copy chapter as Markdown</button><a href="md/ch23-tools-and-ai-leverage.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3 class="has-spot">The minimum viable GTM stack (under ~$100/month)</h3><figure class="spot r"><img alt="File cabinet png sticker vintage" class="spot-img" loading="lazy" src="assets/img/cabinet.png"/></figure><div class="tw"><table>
+</div><div class="mdbar"><button class="mdcopy" data-md="md/ch23-tools-and-ai-leverage.md">📋 Copy chapter as Markdown</button><a href="md/ch23-tools-and-ai-leverage.md" target="_blank">Open .md</a><a href="#formats">All formats</a></div><h3 class="has-spot">The minimum viable GTM stack (under ~$100/month)</h3><figure class="spot r"><img alt="File cabinet png sticker vintage" class="spot-img" loading="lazy" src="assets/img/cabinet.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Need</th>
@@ -2217,7 +2219,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <td>Experiment log, playbooks</td>
 </tr>
 </tbody>
-</table></div><p><strong>Rule:</strong> buy a tool only when you’ve done the task manually 20+ times and can name the metric it will improve.</p><h3 class="has-spot">Where AI genuinely helps a GTM founder</h3><figure class="spot l"><img alt="Light bulb png sticker illustration" class="spot-img" loading="lazy" src="assets/img/bulb.png"/></figure><div class="tw"><table>
+</table></div><p><strong>Rule:</strong> buy a tool only when you’ve done the task manually 20+ times and can name the metric it will improve.</p><h3 class="has-spot">Where AI genuinely helps a GTM founder</h3><figure class="spot l"><img alt="Light bulb png sticker illustration" class="spot-img" loading="lazy" src="assets/img/bulb.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Task</th>
@@ -2366,7 +2368,7 @@ Rank the backlog weekly; run 1–2 experiments at a time at early stage.</li>
 <li><strong>Self-serve path:</strong> if time-to-value is short, add a trial and in-app onboarding to reduce founder dependency.</li>
 <li><strong>Retention loop:</strong> QBR-light, health scores, referral asks.</li>
 <li><strong>First hire:</strong> at ~$10–15k MRR with documented processes.</li>
-</ol><h3>Metrics and gates</h3><div class="tw"><table>
+</ol><h3>Metrics and gates</h3><div class="tw short"><table>
 <thead>
 <tr>
 <th>Gate</th>
@@ -2656,7 +2658,7 @@ Experiments: briefs, results, learnings
 Metrics: weekly snapshots, funnel, cohorts
 Visibility: AI-search prompt set, results over time, third-party mentions
 Calendar/cadence: commitments, completion history
-</code></pre></figure><p>Every module reads from and writes to this model so context accumulates (the main advantage over generic chat).</p><h3 class="has-spot">32.4 Modules (agents) and what each does</h3><figure class="spot l"><img alt="Gear, mechanism png sticker vintage" class="spot-img" loading="lazy" src="assets/img/gears.png"/></figure><div class="tw"><table>
+</code></pre></figure><p>Every module reads from and writes to this model so context accumulates (the main advantage over generic chat).</p><h3 class="has-spot">32.4 Modules (agents) and what each does</h3><figure class="spot l"><img alt="Gear, mechanism png sticker vintage" class="spot-img" loading="lazy" src="assets/img/gears.png"/></figure><div class="tw short"><table>
 <thead>
 <tr>
 <th>Module</th>
