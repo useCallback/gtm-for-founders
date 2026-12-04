@@ -9,6 +9,10 @@ A friendly, illustrated guide to getting a product **found, trusted and bought**
 | Format | Link |
 |---|---|
 | 🌐 Web book (illustrated) | https://usecallback.github.io/gtm-for-founders/ |
+| 🇫🇷 Version française (web) | https://usecallback.github.io/gtm-for-founders/fr/ |
+| 🌍 النسخة العربية (web) | https://usecallback.github.io/gtm-for-founders/ar/ |
+| 📕 PDF français | [docs/downloads/GTM_for_Technical_Startup_Founders_FR.pdf](docs/downloads/GTM_for_Technical_Startup_Founders_FR.pdf) |
+| 📕 PDF عربي | [docs/downloads/GTM_for_Technical_Startup_Founders_AR.pdf](docs/downloads/GTM_for_Technical_Startup_Founders_AR.pdf) |
 | 📕 PDF | [docs/downloads/GTM_for_Technical_Startup_Founders.pdf](docs/downloads/GTM_for_Technical_Startup_Founders.pdf) |
 | 📗 EPUB | [docs/downloads/GTM_for_Technical_Startup_Founders.epub](docs/downloads/GTM_for_Technical_Startup_Founders.epub) |
 | 📘 Word | [docs/downloads/GTM_for_Technical_Startup_Founders.docx](docs/downloads/GTM_for_Technical_Startup_Founders.docx) |
@@ -18,7 +22,9 @@ A friendly, illustrated guide to getting a product **found, trusted and bought**
 | 🤖 llms.txt | https://usecallback.github.io/gtm-for-founders/llms.txt |
 | 🧠 llms-full.txt | https://usecallback.github.io/gtm-for-founders/llms-full.txt |
 
-Every chapter on the website has a **Copy as Markdown** button, so you can paste it straight into ChatGPT, Claude or any other assistant.
+The French and Arabic editions are AI-assisted translations; corrections from native speakers are very welcome.
+
+Every chapter on the English website has a **Copy as Markdown** button, so you can paste it straight into ChatGPT, Claude or any other assistant.
 
 ## Use it as an agent skill
 

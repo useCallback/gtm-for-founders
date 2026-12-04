@@ -76,3 +76,5 @@ Each chapter follows the same shape: plain-English summary, why it matters, step
 - [Full book in one file](https://usecallback.github.io/gtm-for-founders/llms-full.txt): every chapter concatenated as Markdown
 - [Agent skill](https://github.com/useCallback/gtm-for-founders/tree/main/skills/gtm-for-technical-founders): install with `npx skills add useCallback/gtm-for-founders`
 - [PDF](https://usecallback.github.io/gtm-for-founders/downloads/GTM_for_Technical_Startup_Founders.pdf): illustrated print edition
+- [Édition française](https://usecallback.github.io/gtm-for-founders/fr/): the whole book in French (web + PDF)
+- [النسخة العربية](https://usecallback.github.io/gtm-for-founders/ar/): the whole book in Arabic (web + PDF)
